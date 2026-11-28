@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Smooth background gradient -->
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5fafd" />
+      <stop offset="40%" stop-color="#f8fcfe" />
+      <stop offset="100%" stop-color="#ebf4fa" />
+    </linearGradient>
+
+    <!-- Deep luminous purple & magenta gradient for the sweeping bottom wave -->
+    <linearGradient id="primaryWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8018dc" />
+      <stop offset="15%" stop-color="#8c1de8" />
+      <stop offset="35%" stop-color="#7314c4" />
+      <stop offset="60%" stop-color="#5a109e" />
+      <stop offset="85%" stop-color="#460d7c" />
+      <stop offset="100%" stop-color="#360a60" />
+    </linearGradient>
+
+    <!-- Back glowing magenta/fuchsia atmosphere above wave -->
+    <radialGradient id="waveGlow" cx="25%" cy="95%" r="65%">
+      <stop offset="0%" stop-color="#d946ef" stop-opacity="0.3" />
+      <stop offset="40%" stop-color="#a855f7" stop-opacity="0.15" />
+      <stop offset="70%" stop-color="#6366f1" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Top diagonal precision ribbon beam (coral / salmon) -->
+    <linearGradient id="coralRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff7e65" stop-opacity="0.95" />
+      <stop offset="25%" stop-color="#ff8e77" stop-opacity="0.85" />
+      <stop offset="60%" stop-color="#ffaba0" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Azure Cyan & Cobalt laser line -->
+    <linearGradient id="cyanLaser" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0066d4" stop-opacity="0.2" />
+      <stop offset="30%" stop-color="#0094f0" stop-opacity="0.95" />
+      <stop offset="70%" stop-color="#00b4ff" stop-opacity="1" />
+      <stop offset="100%" stop-color="#0080ff" stop-opacity="0.3" />
+    </linearGradient>
+
+    <!-- Sky lavender atmospheric glow on right -->
+    <radialGradient id="skyAura" cx="75%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#d9eeff" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#e9eafc" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Blur filters -->
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="35" />
+    </filter>
+
+    <filter id="waveBlur" x="-10%" y="-20%" width="120%" height="140%">
+      <feGaussianBlur stdDeviation="16" />
+    </filter>
+  </defs>
+
+  <!-- 1. Background sky tint -->
+  <rect width="1920" height="1080" fill="url(#bg)" />
+
+  <!-- 2. Ambient right aura -->
+  <rect width="1920" height="1080" fill="url(#skyAura)" />
+
+  <!-- 3. Soft glowing magenta atmospheric mist positioned deep at bottom -->
+  <rect x="0" y="600" width="1920" height="480" fill="url(#waveGlow)" filter="url(#softGlow)" />
+
+  <!-- 4. Top sharp diagonal ribbon: Starts at top-center, travels downward right -->
+  <!-- Subtle back glow for the ribbon -->
+  <line x1="1020" y1="0" x2="1490" y2="780" stroke="#ff7e65" stroke-width="26" opacity="0.2" filter="url(#waveBlur)" />
+  <!-- The primary diagonal coral ribbon bar -->
+  <polygon points="1015,0 1045,0 1485,760 1465,760" fill="url(#coralRibbon)" />
+  <!-- Crisp highlight line inside the coral beam -->
+  <line x1="1022" y1="0" x2="1470" y2="760" stroke="#ffa392" stroke-width="2" opacity="0.9" />
+
+  <!-- 5. Single continuous razor-sharp Cyan-Blue laser ray (intersects and continues straight to bottom right) -->
+  <!-- Ambient glow around laser -->
+  <line x1="1022" y1="0" x2="1455" y2="1080" stroke="#0094f0" stroke-width="12" opacity="0.25" filter="url(#waveBlur)" />
+  <!-- Crisp core laser line -->
+  <line x1="1022" y1="0" x2="1455" y2="1080" stroke="url(#cyanLaser)" stroke-width="4.5" stroke-linecap="round" />
+  <line x1="1022" y1="0" x2="1455" y2="1080" stroke="#70d6ff" stroke-width="1.8" stroke-linecap="round" opacity="0.95" />
+
+  <!-- 6. Bottom wave: Lowered to y=920+ so it stays cleanly at the footer of hero and never overlaps meta badges or text -->
+  <!-- Soft blurred back fuchsia crest -->
+  <path d="M -50 900 Q 300 890 650 930 T 1350 990 Q 1650 990 1970 950 L 1970 1100 L -50 1100 Z" fill="#c026d3" opacity="0.28" filter="url(#waveBlur)" />
+  
+  <!-- Main crisp purple curved wave -->
+  <path d="M -50 920 C 280 895, 520 915, 800 950 C 1120 990, 1480 1000, 1970 945 L 1970 1100 L -50 1100 Z" fill="url(#primaryWaveGrad)" />
+
+  <!-- Wave top border highlight line -->
+  <path d="M -50 920 C 280 895, 520 915, 800 950 C 1120 990, 1480 1000, 1970 945" fill="none" stroke="#d8b4fe" stroke-width="2" opacity="0.4" filter="url(#waveBlur)" />
+</svg>
